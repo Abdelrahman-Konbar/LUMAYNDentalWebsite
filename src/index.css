@@ -1,14 +1,60 @@
+@import './assets/fonts/fonts.css';
 @import 'tailwindcss';
+
+@custom-variant rtl (&:where([dir='rtl'], [dir='rtl'] *));
+
+@theme {
+  --color-iris: #352c46;
+  --color-iris-deep: #2a2238;
+  --color-iris-soft: #4a3f5e;
+  --color-porcelain: #faf7f2;
+  --color-mist: #e4dfee;
+  --color-mist-soft: #efecf5;
+  --color-apricot: #e8ae92;
+  --color-apricot-deep: #a8634a;
+  --color-graphite: #29272e;
+  --color-stone: #efe8de;
+  --color-muted: #625c6c;
+
+  --font-sans: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+  --font-arabic: 'IBM Plex Sans Arabic', 'Manrope', ui-sans-serif, system-ui, sans-serif;
+
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-arc: cubic-bezier(0.65, 0, 0.35, 1);
+}
 
 @layer base {
   html {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    background: var(--color-porcelain);
+    color: var(--color-graphite);
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
   }
 
-  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
-    outline: 2px solid currentColor;
-    outline-offset: 2px;
+  html[lang='ar'] {
+    font-family: var(--font-arabic);
+  }
+
+  body {
+    background: var(--color-porcelain);
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: var(--color-mist);
+    color: var(--color-iris);
+  }
+
+  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab'], [role='radio'], [role='checkbox']):focus-visible {
+    outline: 2px solid var(--color-iris);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  .on-dark :where(a, button, input, select, textarea, summary, [role='button'], [role='radio']):focus-visible {
+    outline-color: var(--color-apricot);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -20,5 +66,88 @@
       scroll-behavior: auto !important;
       transition-duration: 0.01ms !important;
     }
+  }
+}
+
+@layer components {
+  .display {
+    font-weight: 500;
+    letter-spacing: -0.035em;
+    line-height: 0.98;
+  }
+  .h-section {
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1.04;
+  }
+  .eyebrow {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+  .lede {
+    font-size: clamp(1.05rem, 0.4vw + 0.98rem, 1.28rem);
+    line-height: 1.6;
+  }
+
+  [dir='rtl'] .display {
+    letter-spacing: 0;
+    line-height: 1.18;
+    font-weight: 600;
+  }
+  [dir='rtl'] .h-section {
+    letter-spacing: 0;
+    line-height: 1.25;
+    font-weight: 600;
+  }
+  [dir='rtl'] .eyebrow {
+    letter-spacing: 0;
+    text-transform: none;
+    font-size: 0.82rem;
+  }
+  [dir='rtl'] .lede {
+    line-height: 1.85;
+  }
+  [dir='rtl'] p,
+  [dir='rtl'] li {
+    line-height: 1.85;
+  }
+
+  .grain {
+    position: relative;
+    isolation: isolate;
+  }
+  .grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.06;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    transition: background-size 0.5s var(--ease-soft);
+  }
+  [dir='rtl'] .link-underline {
+    background-position: 100% 100%;
+  }
+  .link-underline:hover,
+  .link-underline:focus-visible {
+    background-size: 100% 1px;
+  }
+
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
   }
 }

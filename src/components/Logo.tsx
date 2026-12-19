@@ -12,7 +12,7 @@ export default function Logo({ surface = 'light', className = '' }: { surface?: 
     <img
       src={src}
       alt={lang === 'ar' ? 'لوماين عيادة أسنان' : 'LUMAYN Dental Clinic'}
-      className={`block h-auto select-none ${className}`}
+      className={`block select-none ${className}`}
       draggable={false}
     />
   )

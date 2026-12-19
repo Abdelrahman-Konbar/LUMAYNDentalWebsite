@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react'
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/react'
 import { Link, switchLang, useRoute } from '../lib/router'
 import { useLang } from '../lib/i18n'
@@ -30,6 +30,7 @@ export default function Header() {
   const [menu, setMenu] = useState(false)
   const [guideOpen, setGuideOpen] = useState(false)
   const guideRef = useRef<HTMLDivElement>(null)
+  const menuButtonRef = useRef<HTMLButtonElement>(null)
   const { scrollY } = useScroll()
 
   useMotionValueEvent(scrollY, 'change', (y) => {
@@ -47,7 +48,12 @@ export default function Header() {
   useEffect(() => {
     document.documentElement.style.overflow = menu ? 'hidden' : ''
     if (!menu) return
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setMenu(false)
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setMenu(false)
+        menuButtonRef.current?.focus()
+      }
+    }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [menu])
@@ -164,15 +170,17 @@ export default function Header() {
               <GlobeIcon size={16} />
               {t(ui.nav.switchTo)}
             </button>
-            <Link to="/appointment" lang={lang} className={`${btnClass('primary', 'sm')} hidden sm:inline-flex`}>
+            <Link to="/appointment" lang={lang} className={`${btnClass('primary', 'sm')} max-sm:!hidden sm:inline-flex`}>
               {t(ui.nav.request)}
             </Link>
             <button
+              ref={menuButtonRef}
               type="button"
               onClick={() => setMenu(true)}
               aria-label={t(ui.nav.menu)}
               aria-expanded={menu}
-              className="grid h-11 w-11 place-items-center rounded-full bg-iris text-porcelain xl:hidden"
+              aria-controls={menu ? 'mobile-menu' : undefined}
+              className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-iris text-porcelain xl:hidden"
             >
               <MenuIcon size={20} />
             </button>
@@ -180,7 +188,7 @@ export default function Header() {
         </div>
       </motion.header>
 
-      <AnimatePresence>{menu && <MobileMenu onClose={() => setMenu(false)} isActive={isActive} />}</AnimatePresence>
+      <AnimatePresence>{menu && <MobileMenu onClose={() => setMenu(false)} onDismiss={() => { setMenu(false); menuButtonRef.current?.focus() }} isActive={isActive} />}</AnimatePresence>
     </>
   )
 }
@@ -210,10 +218,25 @@ function NavItem({ to, label, active }: { to: string; label: string; active: boo
   )
 }
 
-function MobileMenu({ onClose, isActive }: { onClose: () => void; isActive: (to: string) => boolean }) {
+function MobileMenu({ onClose, onDismiss, isActive }: { onClose: () => void; onDismiss: () => void; isActive: (to: string) => boolean }) {
   const { lang, t, dir } = useLang()
   const closeRef = useRef<HTMLButtonElement>(null)
+  const menuRef = useRef<HTMLDivElement>(null)
   useEffect(() => closeRef.current?.focus(), [])
+  const trapFocus = (event: ReactKeyboardEvent<HTMLDivElement>) => {
+    if (event.key !== 'Tab') return
+    const items = menuRef.current?.querySelectorAll<HTMLElement>('a[href], button:not([disabled])')
+    if (!items?.length) return
+    const first = items[0]
+    const last = items[items.length - 1]
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault()
+      last.focus()
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault()
+      first.focus()
+    }
+  }
   const items = [
     { to: '/', label: t(ui.nav.home) },
     { to: '/treatments', label: t(ui.nav.treatments) },
@@ -232,6 +255,9 @@ function MobileMenu({ onClose, isActive }: { onClose: () => void; isActive: (to:
   const origin = dir === 'rtl' ? '6% 4%' : '94% 4%'
   return (
     <motion.div
+      id="mobile-menu"
+      ref={menuRef}
+      onKeyDown={trapFocus}
       role="dialog"
       aria-modal="true"
       aria-label={t(ui.nav.menu)}
@@ -244,7 +270,7 @@ function MobileMenu({ onClose, isActive }: { onClose: () => void; isActive: (to:
       <div className="flex min-h-full flex-col px-6 pb-10 pt-5 sm:px-10">
         <div className="flex items-center justify-between">
           <Logo surface="dark" className="h-[50px] w-auto" />
-          <button ref={closeRef} type="button" onClick={onClose} aria-label={t(ui.nav.close)} className="grid h-11 w-11 place-items-center rounded-full bg-porcelain/10">
+          <button ref={closeRef} type="button" onClick={onDismiss} aria-label={t(ui.nav.close)} className="grid h-11 w-11 place-items-center rounded-full bg-porcelain/10">
             <CloseIcon size={20} />
           </button>
         </div>

@@ -1,5 +1,6 @@
 {
-  "description": "Explore dental treatments, clinicians, pricing guidance, and patient resources in English or Arabic, then submit a safe, no-obligation appointment request.",
+  "title": "LUMAYN Dental Clinic | Portfolio Demonstration",
+  "description": "Explore LUMAYN, a bilingual dental clinic portfolio concept with treatment information, patient resources, and a simulated appointment request.",
   "robots": {
     "index": false
   },

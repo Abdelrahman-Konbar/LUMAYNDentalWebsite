@@ -4,7 +4,7 @@ import { ui } from '../lib/ui'
 import useTitle from '../lib/useTitle'
 import { articles } from '../data/guides'
 import { Parallax, Reveal } from '../components/motion'
-import { Caption, CtaBand, PageIntro } from '../components/ui'
+import { CtaBand, PageIntro } from '../components/ui'
 import { ArrowIcon, InfoIcon } from '../components/Icons'
 import notesImg from '../assets/img/notes.jpg'
 
@@ -60,7 +60,7 @@ export default function Aftercare() {
               <div className="overflow-hidden rounded-t-[999px] rounded-b-[32px]">
                 <img src={notesImg} alt={t({ en: 'Concept image: notes beside a glass of water', ar: 'صورة تصورية: ملاحظات بجانب كوب ماء' })} className="aspect-[3/4] w-full object-cover" loading="lazy" />
               </div>
-              <Caption className="absolute bottom-5 start-5">{t(ui.common.concept)}</Caption>
+
             </Parallax>
           </div>
         </div>

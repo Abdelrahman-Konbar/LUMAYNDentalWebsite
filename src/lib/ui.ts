@@ -45,8 +45,8 @@ export const ui = {
     any: l('Any', 'أيّ'),
     requestGeneral: l('Request a general consultation', 'اطلب استشارة عامة'),
     demoNote: l(
-      'LUMAYN is a fictional clinic concept. This website is a design demonstration: no real bookings, payments or clinical advice.',
-      'لوماين تصور خيالي لعيادة. هذا الموقع عرض تصميمي: لا حجوزات حقيقية ولا مدفوعات ولا استشارات طبية.',
+      'LUMAYN is a fictional portfolio project. No real bookings, payments or clinical advice.',
+      'لوماين مشروع خيالي ضمن معرض أعمال. لا حجوزات حقيقية ولا مدفوعات ولا استشارات طبية.',
     ),
     brandLine: l('Care you can feel.', 'رعاية تشعر بها.'),
     promise: l('Confidence at every step.', 'ثقة في كل خطوة.'),

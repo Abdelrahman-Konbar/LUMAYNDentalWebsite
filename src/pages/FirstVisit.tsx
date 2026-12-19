@@ -4,7 +4,7 @@ import { useLang, l } from '../lib/i18n'
 import { ui } from '../lib/ui'
 import useTitle from '../lib/useTitle'
 import { EASE, MaskImage, Reveal, SplitWords } from '../components/motion'
-import { Accordion, Breadcrumbs, Caption, CtaBand, Eyebrow, Notice, TextLink } from '../components/ui'
+import { Accordion, Breadcrumbs, CtaBand, Eyebrow, Notice, TextLink } from '../components/ui'
 import { CheckIcon, PlusIcon } from '../components/Icons'
 import materialImg from '../assets/img/material.jpg'
 import receptionImg from '../assets/img/reception.jpg'
@@ -54,7 +54,7 @@ export default function FirstVisit() {
           </div>
           <div className="relative lg:col-span-5">
             <MaskImage src={materialImg} alt={t({ en: 'Concept image: soft textiles and porcelain in warm light', ar: 'صورة تصورية: أقمشة ناعمة وخزف في ضوء دافئ' })} immediate delay={0.3} className="aspect-square rounded-full" />
-            <Caption className="absolute bottom-[12%] end-[8%]">{t(ui.common.concept)}</Caption>
+
           </div>
         </div>
       </header>
@@ -145,7 +145,7 @@ export default function FirstVisit() {
           <div className="lg:col-span-5">
             <div className="relative overflow-hidden rounded-[32px]">
               <img src={receptionImg} alt={t({ en: 'Concept image: a calm clinic reception', ar: 'صورة تصورية: استقبال عيادة هادئ' })} className="aspect-[4/5] w-full object-cover" loading="lazy" />
-              <Caption className="absolute start-5 top-5">{t(ui.common.concept)}</Caption>
+
             </div>
           </div>
           <div className="lg:col-span-7">

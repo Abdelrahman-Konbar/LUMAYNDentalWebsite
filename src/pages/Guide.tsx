@@ -4,7 +4,7 @@ import { ui } from '../lib/ui'
 import useTitle from '../lib/useTitle'
 import { articles } from '../data/guides'
 import { MaskImage, Reveal, SplitWords } from '../components/motion'
-import { Breadcrumbs, Caption, CtaBand, Eyebrow } from '../components/ui'
+import { Breadcrumbs, CtaBand, Eyebrow } from '../components/ui'
 import { ArrowIcon, ArrowUpRight } from '../components/Icons'
 import consultImg from '../assets/img/consult.jpg'
 import receptionImg from '../assets/img/reception.jpg'
@@ -61,7 +61,7 @@ export default function Guide() {
           <Link to="/guide/first-visit" lang={lang} className="group relative block overflow-hidden rounded-[36px] lg:col-span-7 lg:row-span-3">
             <MaskImage src={consultImg} alt={t({ en: 'Concept image: a clinician in conversation with a patient', ar: 'صورة تصورية: طبيبة تتحدث مع مريضة' })} immediate delay={0.2} className="aspect-[4/5] sm:aspect-[16/11] lg:aspect-auto lg:h-full lg:min-h-[620px]" imgClassName="transition-transform duration-[1.6s] group-hover:scale-105" />
             <div className="absolute inset-0 bg-gradient-to-t from-iris-deep/85 via-iris-deep/20 to-transparent" />
-            <Caption tone="light" className="absolute end-6 top-6">{t(ui.common.concept)}</Caption>
+
             <div className="absolute inset-x-0 bottom-0 p-8 text-porcelain md:p-12">
               <p className="eyebrow text-apricot">{t({ en: 'Featured', ar: 'مميز' })}</p>
               <h2 className="h-section mt-4 max-w-lg text-[clamp(2rem,3.6vw,3.2rem)]">{t(ui.nav.firstVisit)}</h2>

@@ -8,7 +8,7 @@ import { families, servicesOf, specialties, basisInfo } from '../data/care'
 import { doctors, languages } from '../data/doctors'
 import { intents } from '../data/explore'
 import { ArcEdge, ArcLines, ArcSculpture, EASE, EASE_ARC, MaskImage, Parallax, Reveal, ScrollWords, SplitWords } from '../components/motion'
-import { ButtonLink, Caption, CtaBand, Eyebrow, SectionHead, TextLink } from '../components/ui'
+import { ButtonLink, CtaBand, Eyebrow, SectionHead, TextLink } from '../components/ui'
 import { ArrowIcon, ArrowUpRight, ChevronIcon } from '../components/Icons'
 import heroImg from '../assets/img/hero.jpg'
 import materialImg from '../assets/img/material.jpg'
@@ -57,7 +57,7 @@ function Hero() {
       <div className="relative mx-auto grid max-w-[1360px] items-center gap-14 lg:grid-cols-12 lg:gap-8">
         <motion.div style={reduce ? undefined : { y: textY }} className="relative z-10 lg:col-span-6 lg:pt-10">
           <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: EASE, delay: 0.7 }}>
-            <Eyebrow>{t({ en: 'Dental clinic concept · Dubai', ar: 'تصور لعيادة أسنان · دبي' })}</Eyebrow>
+            <Eyebrow>{t({ en: 'Dental Care · Dubai', ar: 'رعاية الأسنان · دبي' })}</Eyebrow>
           </motion.div>
           <h1 className="display mt-7 text-[clamp(3.3rem,8.4vw,8.6rem)] text-iris">
             <SplitWords text={t({ en: 'Care you', ar: 'رعاية' })} immediate delay={0.75} className="block" />
@@ -111,7 +111,6 @@ function Hero() {
               className="h-full w-full rounded-t-[999px] rounded-b-[40px] shadow-[0_40px_80px_-40px_rgba(53,44,70,0.55)]"
               imgClassName="object-[50%_30%]"
             />
-            <Caption className="absolute bottom-5 end-5 z-10">{t(ui.common.concept)}</Caption>
 
             <motion.div
               style={reduce ? undefined : { y: smallY }}
@@ -290,7 +289,7 @@ function Journey() {
                       </span>
                     ))}
                   </div>
-                  <Caption tone="light">{t(ui.common.concept)}</Caption>
+
                 </div>
               </div>
             </div>
@@ -602,7 +601,7 @@ function Preparation() {
             parallax={10}
             className="aspect-[4/5] rounded-[36px]"
           />
-          <Caption className="absolute start-5 top-5">{t(ui.common.concept)}</Caption>
+
         </div>
         <div className="lg:col-span-7 lg:ps-10">
           <SectionHead

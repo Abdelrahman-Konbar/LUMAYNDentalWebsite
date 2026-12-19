@@ -7,7 +7,7 @@ import useTitle from '../lib/useTitle'
 import { doctors } from '../data/doctors'
 import Logo from '../components/Logo'
 import { ArcEdge, ArcLines, ArcSculpture, MaskImage, Reveal, ScrollWords, SplitWords } from '../components/motion'
-import { Breadcrumbs, Caption, CtaBand, Eyebrow, SectionHead, TextLink } from '../components/ui'
+import { Breadcrumbs, CtaBand, Eyebrow, SectionHead, TextLink } from '../components/ui'
 import receptionImg from '../assets/img/reception.jpg'
 import materialImg from '../assets/img/material.jpg'
 import roomImg from '../assets/img/room.jpg'
@@ -51,7 +51,7 @@ export default function About() {
 
       <div ref={heroRef} className="relative mt-14 h-[70vh] overflow-hidden md:h-[88vh]">
         <motion.img src={receptionImg} alt={t({ en: 'Concept image: a warm, arched clinic reception in Dubai', ar: 'صورة تصورية: استقبال عيادة دافئ بأقواس في دبي' })} style={reduce ? undefined : { y, scale }} className="h-full w-full object-cover" />
-        <Caption tone="light" className="absolute bottom-6 end-6">{t(ui.common.concept)}</Caption>
+
       </div>
 
       <section className="px-5 py-24 sm:px-8 md:py-36 lg:px-14">

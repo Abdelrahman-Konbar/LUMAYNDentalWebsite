@@ -7,7 +7,7 @@ import useTitle from '../lib/useTitle'
 import { basisInfo, families, getFamily, servicesOf, specialties } from '../data/care'
 import { doctors, languages } from '../data/doctors'
 import { EASE, Reveal, SplitWords } from '../components/motion'
-import { Breadcrumbs, Caption, CtaBand, Eyebrow, SectionHead, TextLink } from '../components/ui'
+import { Breadcrumbs, CtaBand, Eyebrow, SectionHead, TextLink } from '../components/ui'
 import { ArrowIcon } from '../components/Icons'
 import NotFound from './NotFound'
 
@@ -77,9 +77,7 @@ function FamilyView({ familyId }: { familyId: string }) {
                 <p className="max-w-2xl text-[clamp(1.2rem,2vw,1.7rem)] font-medium leading-snug drop-shadow-sm">{t(fam.intro)}</p>
               </div>
             </motion.div>
-            <Caption tone="light" className="absolute end-6 top-[9%]">
-              {t(ui.common.concept)}
-            </Caption>
+
           </motion.div>
         </div>
       </div>
